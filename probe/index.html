@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ТА7 — проба прямой связи</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 18px/1.4 system-ui, sans-serif; margin: 0; padding: 12px; background: #111; color: #eee; max-width: 640px; margin-inline: auto; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  label { display: block; margin: 10px 0 4px; }
+  input, select, button, textarea { font-size: 20px; padding: 12px; width: 100%; border-radius: 8px; border: 1px solid #555; background: #222; color: #eee; }
+  button { background: #2a5; border: 0; margin-top: 10px; font-weight: 600; }
+  button:disabled { opacity: .5; }
+  button.sec { background: #345; }
+  #roll { font-size: 28px; padding: 22px; }
+  .row { display: flex; gap: 8px; } .row > * { flex: 1; min-width: 0; }
+  #status { font-size: 22px; padding: 10px; border-radius: 8px; background: #333; margin: 8px 0; }
+  #status.ok { background: #164; } #status.wait { background: #852; }
+  #queue { color: #fb4; font-weight: 600; }
+  #linkBox { background: #223; border-radius: 8px; padding: 8px; margin: 8px 0; }
+  #link { font-size: 15px; padding: 8px; }
+  #sum { white-space: pre-wrap; word-break: break-word; font: 15px/1.35 ui-monospace, Menlo, Consolas, monospace; background: #1b1b1b; border-radius: 8px; padding: 10px; margin: 10px 0 0; }
+  ul { padding-left: 20px; } #log { list-style: none; padding: 0; font-size: 15px; }
+  #log li { border-bottom: 1px solid #333; padding: 4px 0; }
+  #log .ok { color: #7e7; } #log .warn { color: #fb4; } #log .ev { color: #9cf; }
+  small, #relays, #wakeInfo { color: #999; font-size: 14px; }
+</style>
+</head>
+<body>
+<section id="setup">
+  <h1>ТА7 — проба прямой связи</h1>
+  <label for="role">Кто Вы</label>
+  <select id="role"><option value="gm">ГМ (хозяин комнаты)</option><option value="player">Игрок</option></select>
+  <label for="code">Код комнаты (ГМ придумывает, игроки вводят тот же)</label>
+  <div class="row"><input id="code" autocomplete="off" autocapitalize="characters" placeholder="например KQMX"><button id="newCode" class="sec" style="margin:0;flex:0 0 35%">Новый</button></div>
+  <label for="name">Имя</label>
+  <input id="name" placeholder="Аня">
+  <label for="strategy">Канал знакомства (у всех одинаковый)</label>
+  <select id="strategy"><option value="nostr">Nostr</option><option value="torrent">BitTorrent-трекеры</option><option value="mqtt">MQTT</option></select>
+  <label for="turn">Ретранслятор TURN (только для проверки)</label>
+  <select id="turn"><option value="">нет</option><option value="openrelay">openrelay (Metered)</option><option value="freestun">freestun</option></select>
+  <button id="go">Войти</button>
+  <p id="wakeInfo"></p>
+</section>
+<section id="game" hidden>
+  <h1 id="title"></h1>
+  <div id="status">Не подключено</div>
+  <div id="linkBox" hidden>
+    <small>Ссылка для игрока (откройте её на телефоне):</small>
+    <input id="link" readonly onfocus="this.select()">
+    <button id="copyLink" class="sec">Скопировать ссылку</button>
+  </div>
+  <div id="queue"></div>
+  <button id="roll">Бросок</button>
+  <div class="row"><button id="series" class="sec">Серия 20 бросков</button><button id="again" class="sec">Новая попытка</button></div>
+  <pre id="sum"></pre>
+  <button id="copySum">Скопировать итог</button>
+  <div class="row"><button id="wake" class="sec">Не гасить экран</button><button id="copyLog" class="sec">Скопировать журнал</button></div>
+  <button id="reset" class="sec">Стереть данные пробы и выйти</button>
+  <ul id="peers"></ul>
+  <div id="relays"></div>
+  <ul id="log"></ul>
+</section>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
